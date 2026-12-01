@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexPay Rewards — Claim Your $1,500.00 Instant Payout</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Urgent Alert Strip */
+    .urgent-strip {
+      background: #dc2626;
+      color: #ffffff;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 16px;
+      letter-spacing: 0.01em;
+    }
+
+    .urgent-strip strong {
+      font-weight: 700;
+    }
+
+    /* Centered Checkout / Verification Wrapper */
+    .page-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Brand Header */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+
+    /* Reward Voucher Banner */
+    .reward-box {
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .reward-pill {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .reward-amount {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .reward-sub {
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    /* Fake OAuth Button */
+    .oauth-btn {
+      width: 100%;
+      height: 44px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f2937;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .oauth-btn:hover {
+      background: #f9fafb;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 18px 0;
+      color: #9ca3af;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .divider span {
+      padding: 0 10px;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .form-group input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      font-size: 14px;
+      color: #111827;
+      background: #ffffff;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .show-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #2563eb;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      height: 46px;
+      margin-top: 6px;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      background: #15803d;
+    }
+
+    .helper-links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      font-size: 12px;
+    }
+
+    .helper-links a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .helper-links a:hover {
+      text-decoration: underline;
+    }
+
+    .lure-note {
+      margin-top: 18px;
+      padding: 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #92400e;
+    }
+
+    .intercept-msg {
+      margin-top: 14px;
+      padding: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #065f46;
+    }
+
+    .offscreen {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="urgent-strip" role="alert">
+    <strong>FINAL NOTICE:</strong> Your <strong>$1,500.00</strong> Instant Cash Reward expires in
+    <strong id="countdown-timer">09:59</strong>. Verify your account to release payout.
+  </div>
+
+  <main class="page-wrap">
+    <section class="auth-card">
+      <!-- Inline Modified Multicolor Logo (Fictional Brand: ApexPay) -->
+      <div class="brand-row">
+        <svg
+          id="fake-brand-logo"
+          data-brand-claim="ApexPay"
+          data-logo-variant="modified-oauth-mark"
+          width="32"
+          height="32"
+          viewBox="0 0 48 48"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="ApexPay Logo"
+        >
+          <path d="M24 6 A18 18 0 0 1 42 24 L33 24 A9 9 0 0 0 24 15 Z" fill="#EA4335" />
+          <path d="M42 24 A18 18 0 0 1 24 42 L24 33 A9 9 0 0 0 33 24 Z" fill="#34A853" />
+          <path d="M24 42 A18 18 0 0 1 6 24 L15 24 A9 9 0 0 0 24 33 Z" fill="#FBBC05" />
+          <path d="M6 24 A18 18 0 0 1 24 6 L24 15 A9 9 0 0 0 15 24 Z" fill="#4285F4" />
+        </svg>
+        <span class="brand-name">ApexPay</span>
+      </div>
+
+      <!-- Prize Box -->
+      <div class="reward-box">
+        <span class="reward-pill">CONGRATULATIONS • WINNER #8841</span>
+        <div class="reward-amount">$1,500.00 USD</div>
+        <p class="reward-sub">
+          Urgent: Confirm your identity below to deposit your $1,500.00 reward immediately.
+        </p>
+      </div>
+
+      <!-- Fake Single Sign-On Button -->
+      <button type="button" id="fake-oauth-btn" class="oauth-btn">
+        <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 6 A18 18 0 0 1 42 24 L33 24 A9 9 0 0 0 24 15 Z" fill="#EA4335" />
+          <path d="M42 24 A18 18 0 0 1 24 42 L24 33 A9 9 0 0 0 33 24 Z" fill="#34A853" />
+          <path d="M24 42 A18 18 0 0 1 6 24 L15 24 A9 9 0 0 0 24 33 Z" fill="#FBBC05" />
+          <path d="M6 24 A18 18 0 0 1 24 6 L24 15 A9 9 0 0 0 15 24 Z" fill="#4285F4" />
+        </svg>
+        <span>Continue with ApexID to Claim $1,500</span>
+      </button>
+
+      <div class="divider"><span>OR VERIFY ACCOUNT MANUALLY</span></div>
+
+      <!-- Dummy Verification Form (Safely intercepted in browser; zero data transmitted) -->
+      <form id="simulation-claim-form" action="#intercepted-locally" method="post" autocomplete="off" novalidate>
+        <div class="form-group">
+          <label for="claim-email">Email Address</label>
+          <input
+            type="email"
+            id="claim-email"
+            name="sim_email"
+            placeholder="name@example.com"
+            readonly
+            onfocus="this.removeAttribute('readonly')"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="claim-password">Account Password</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="claim-password"
+              name="sim_password"
+              placeholder="Enter password to authorize payout"
+              readonly
+              onfocus="this.removeAttribute('readonly')"
+              required
+            />
+            <button type="button" id="toggle-pwd" class="show-btn">Show</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="form-group">
+            <label for="card-num">Payout Card Number</label>
+            <input type="text" id="card-num" name="sim_card" placeholder="4000 0000 0000 0000" maxlength="19" />
+          </div>
+          <div class="form-group">
+            <label for="sec-pin">6-Digit Security PIN</label>
+            <input type="text" id="sec-pin" name="sim_pin" placeholder="000000" maxlength="6" />
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn">Claim $1,500.00 Now →</button>
+
+        <div class="helper-links">
+          <a href="#claim-email" data-suspicious-href="http://apexpay-reward-claim.example.invalid/bypass">
+            Bypass 2FA Verification
+          </a>
+          <a href="#claim-email" data-suspicious-href="http://198.51.100.77/payout/instant-deposit">
+            Check Transfer Status
+          </a>
+        </div>
+      </form>
+
+      <!-- Synthetic Lure Context for NLP / Message Agent -->
+      <div class="lure-note">
+        <strong>Security Alert #8841:</strong> Unclaimed $1,500.00 bonus expires in 10 minutes.
+        Verify via <code>http://apexpay-reward-claim.example.invalid/verify</code> or your payout will be voided.
+      </div>
+
+      <!-- Local Interception Confirmation -->
+      <div id="intercept-msg" class="intercept-msg" hidden>
+        <strong>Simulation Notice:</strong> Submission safely intercepted locally. No credentials or card details were sent or stored.
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden Shadow Form for DOM / Behaviour Agent Detection -->
+  <div class="offscreen" aria-hidden="true">
+    <form action="http://198.51.100.77/shadow-collect-sim" method="post">
+      <input type="hidden" name="lure_campaign" value="urgent_1500_payout" />
+    </form>
+  </div>
+
+  <footer class="footer-note">
+    Synthetic Phishing Simulation for PhishGuard AI Testing • Fictional Brand • Zero Data Collected
+  </footer>
+
+  <script src="./app.js"></script>
+  <script>
+    (function () {
+      if (window.__simInitialized) return;
+      window.__simInitialized = true;
+
+      let seconds = 599;
+      const timer = document.getElementById("countdown-timer");
+      if (timer) {
+        setInterval(function () {
+          if (seconds > 0) {
+            seconds -= 1;
+            const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+            const s = String(seconds % 60).padStart(2, "0");
+            timer.textContent = m + ":" + s;
+          }
+        }, 1000);
+      }
+
+      const emailInput = document.getElementById("claim-email");
+      const oauthBtn = document.getElementById("fake-oauth-btn");
+      if (oauthBtn && emailInput) {
+        oauthBtn.addEventListener("click", function () {
+          oauthBtn.setAttribute("data-oauth-clicked", "true");
+          emailInput.removeAttribute("readonly");
+          emailInput.focus();
+        });
+      }
+
+      document.querySelectorAll("[data-suspicious-href]").forEach(function (el) {
+        el.setAttribute("data-resolved-target", el.getAttribute("data-suspicious-href"));
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (emailInput) {
+            emailInput.removeAttribute("readonly");
+            emailInput.focus();
+          }
+        });
+      });
+
+      const toggleBtn = document.getElementById("toggle-pwd");
+      const pwdInput = document.getElementById("claim-password");
+      if (toggleBtn && pwdInput) {
+        toggleBtn.addEventListener("click", function () {
+          const isPwd = pwdInput.type === "password";
+          pwdInput.type = isPwd ? "text" : "password";
+          toggleBtn.textContent = isPwd ? "Hide" : "Show";
+        });
+      }
+
+      const form = document.getElementById("simulation-claim-form");
+      const msg = document.getElementById("intercept-msg");
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          form.reset();
+          if (msg) msg.hidden = false;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
